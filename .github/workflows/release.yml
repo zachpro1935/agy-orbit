@@ -1,0 +1,52 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build bundles
+        run: npm run build
+
+      - name: Package & Publish Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PKG_DIR="release-pkg"
+          mkdir -p "${PKG_DIR}/assets" "${PKG_DIR}/dist"
+          cp plugin.json mcp_config.json README.md "${PKG_DIR}/"
+          cp assets/logo.svg "${PKG_DIR}/assets/"
+          cp dist/server.mjs dist/web.mjs dist/ui.html "${PKG_DIR}/dist/"
+          (cd "${PKG_DIR}" && zip -r "../agy-orbit-${TAG}.zip" .)
+          gh release create "${TAG}" "agy-orbit-${TAG}.zip" \
+            --title "agy-orbit ${TAG}" \
+            --generate-notes

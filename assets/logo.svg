@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="orbitGrad" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="46" y1="46" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <!-- Tilted orbital ring with ~10% safe margin -->
+  <ellipse
+    cx="64"
+    cy="64"
+    rx="48"
+    ry="22"
+    transform="rotate(-28 64 64)"
+    stroke="url(#orbitGrad)"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+  <!-- Secondary subtle telemetry arc -->
+  <circle
+    cx="64"
+    cy="64"
+    r="34"
+    stroke="#64748B"
+    stroke-opacity="0.35"
+    stroke-width="2.5"
+    stroke-dasharray="6 6"
+  />
+  <!-- Central core -->
+  <circle cx="64" cy="64" r="17" fill="url(#coreGrad)"/>
+  <circle cx="64" cy="64" r="7" fill="#F8FAFC"/>
+  <!-- Orbiting satellite node -->
+  <circle cx="101" cy="44" r="8.5" fill="#38BDF8" stroke="#0F172A" stroke-width="2.5"/>
+</svg>

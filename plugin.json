@@ -1,0 +1,21 @@
+{
+  "name": "agy-orbit",
+  "displayName": "Agy Orbit",
+  "version": "0.1.0",
+  "description": "Live token, cost, cache, context health (Optimum Score), and tool forensics cockpit for Google Antigravity — with optional localhost browser mirror.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "zachpro1935",
+    "url": "https://github.com/zachpro1935"
+  },
+  "homepage": "https://github.com/zachpro1935/agy-orbit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zachpro1935/agy-orbit"
+  },
+  "suggestedPrompts": [
+    "Open Agy Orbit to inspect this session's cost and context health",
+    "Show the Agy Orbit overview across my recent sessions",
+    "Check which tools used the most context tokens in this session"
+  ]
+}
